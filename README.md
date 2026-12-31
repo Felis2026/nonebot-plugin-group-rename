@@ -1,8 +1,8 @@
 <div align="center">
 
-  <img src="assets/group-rename-cover.jpg" width="180" alt="改群名插件头图">
+  <img src="https://raw.githubusercontent.com/Felis2026/nonebot-plugin-group-rename/main/assets/group-rename-cover.jpg" width="180" alt="改群名插件头图">
 
-  <h1>🏷️ 改群名 · Group Rename</h1>
+  <h1>🏷️ 改群名 Group Rename</h1>
 
   <p><strong>面向 PJSK、BanG Dream! 等使用五位房间号的固车、冲榜群的 NoneBot 插件</strong></p>
 
@@ -15,10 +15,10 @@
   </p>
 
   <p>
-    <a href="#-适用范围">适用范围</a> ·
-    <a href="#-主要功能">主要功能</a> ·
-    <a href="#-快速开始">快速开始</a> ·
-    <a href="#️-指令与效果">指令与效果</a> ·
+    <a href="#-适用范围">适用范围</a>
+    <a href="#-主要功能">主要功能</a>
+    <a href="#-快速开始">快速开始</a>
+    <a href="#️-指令与效果">指令与效果</a>
     <a href="#️-配置">配置</a>
   </p>
 </div>
@@ -53,18 +53,23 @@
 - Pydantic `>= 1.10.0, < 3.0.0`（兼容 v1、v2）
 - 机器人账号具备修改目标群名称的权限
 
-将仓库放到 Bot 设备上，在该 Bot 的 Python 环境中运行：
-
-```bash
-pip install -e /path/to/nonebot-plugin-group-rename
-```
-
-上架 NoneBot 商店后，可在 Bot 项目中使用 NB-CLI 安装：
+在 Bot 项目中使用 NB-CLI 安装：
 
 ```bash
 nb plugin install nonebot-plugin-group-rename
 ```
 
+也可在 Bot 的 Python 环境中通过 pip 安装：
+
+```bash
+pip install nonebot-plugin-group-rename
+```
+
+从源码安装时，在 Bot 的 Python 环境中运行：
+
+```bash
+pip install -e /path/to/nonebot-plugin-group-rename
+```
 
 如果手动管理插件加载，请在 NoneBot 初始化后加载：
 
@@ -120,8 +125,8 @@ SUPERUSER 权限依据 NoneBot 的 `SUPERUSERS` 配置判定，支持纯 ID 和 
 | `group_rename_max_length` | `30` | 目标群名的最长字符数，最小为 `5` |
 | `group_rename_enable_notify` | `true` | 冷却、读取或修改群名失败、仅剩车牌无法清空时发送提示 |
 | `group_rename_admin_only` | `false` | 开启后仅允许群管理员、群主或 SUPERUSER 通过车牌消息触发改名 |
-| `group_rename_ignore_patterns` | `[]` | 忽略的五位数字，使用 JSON 数组 |
-| `group_rename_cooldown_seconds` | `1` | 每群改名尝试的冷却秒数 |
+| `group_rename_ignore_patterns` | `[]` | 忽略的五位数字，使用 JSON 数组按完整号码精确匹配，不支持正则表达式 |
+| `group_rename_cooldown_seconds` | `1` | 每群改名尝试的冷却秒数；`0` 关闭时间冷却，同群操作仍串行 |
 | `group_rename_priority` | `1` | 群开关命令与自动改名的响应优先级，非负整数；数值越小越先处理 |
 
 例如，在 `config.json` 中只填写需要覆盖的参数：
